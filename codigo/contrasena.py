@@ -71,51 +71,36 @@ class Contraseña:
         self.longitud = longitud
         self.contrasena = ""
 
+
     def generar_contrasena(self):
         """
-        Genera una contraseña aleatoria que cumple todas las
-        condiciones de seguridad establecidas.
+        Genera una contraseña aleatoria sin repetir caracteres.
 
+        La contraseña puede cumplir o incumplir las reglas de
+        seguridad. Su validez será comprobada posteriormente
+        por el método validar_contrasena().
+    
         Returns:
-            str: Contraseña generada.
+        str: Contraseña generada aleatoriamente.
         """
 
-        # Seleccionamos obligatoriamente un carácter de cada grupo.
-        caracteres_obligatorios = [
-            secrets.choice(self.MAYUSCULAS),
-            secrets.choice(self.MINUSCULAS),
-            secrets.choice(self.NUMEROS),
-            secrets.choice(self.CARACTERES_ESPECIALES)
-        ]
+        # Obtenemos todos los caracteres disponibles.
+        caracteres = list(self.CARACTERES_DISPONIBLES)
 
-        # Excluimos los caracteres que ya fueron seleccionados
-        # para garantizar que no existan caracteres repetidos.
-        caracteres_restantes = (
-            set(self.CARACTERES_DISPONIBLES)
-            - set(caracteres_obligatorios)
+        # Seleccionamos aleatoriamente la cantidad de caracteres
+        # solicitada, evitando que existan caracteres repetidos.
+        caracteres_seleccionados = secrets.SystemRandom().sample(
+            caracteres,
+            self.longitud
         )
-
-        # Calculamos cuántos caracteres adicionales necesitamos.
-        cantidad_adicional = self.longitud - len(caracteres_obligatorios)
-
-        # Seleccionamos caracteres adicionales sin repetir.
-        caracteres_adicionales = secrets.SystemRandom().sample(
-            sorted(caracteres_restantes),
-            cantidad_adicional
-        )
-
-        # Combinamos todos los caracteres seleccionados.
-        caracteres_finales = caracteres_obligatorios + caracteres_adicionales
 
         # Mezclamos aleatoriamente el orden de los caracteres.
-        secrets.SystemRandom().shuffle(caracteres_finales)
+        secrets.SystemRandom().shuffle(caracteres_seleccionados)
 
-        # Convertimos la lista de caracteres en una cadena.
-        self.contrasena = "".join(caracteres_finales)
+        # Convertimos la lista en una cadena de texto.
+        self.contrasena = "".join(caracteres_seleccionados)
 
-        # Validamos la contraseña antes de devolverla.
-        self.validar_contrasena(self.contrasena)
-
+        # Devolvemos la contraseña sin validarla todavía.
         return self.contrasena
 
     def validar_contrasena(self, contrasena):
