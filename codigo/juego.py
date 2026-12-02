@@ -139,8 +139,6 @@ class JuegoCazador:
         """
 
         print("\n" + "=" * 50)
-        print("       BIENVENIDO A CAZADOR DE CONTRASEÑAS")
-        print("=" * 50)
 
         print("\nTu objetivo es generar contraseñas seguras y")
         print("descubrir qué tipo de cofre obtienes en cada ronda.")
