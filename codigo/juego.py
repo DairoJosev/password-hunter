@@ -201,14 +201,3 @@ class JuegoCazador:
 
                     print("\n¡Gracias por jugar Cazador de Contraseñas!")
                     break
-
-
-# Punto de entrada principal del módulo.
-# Permite ejecutar el juego directamente desde este archivo.
-if __name__ == "__main__":
-
-    # Creamos una instancia de la clase principal.
-    juego = JuegoCazador()
-
-    # Iniciamos la partida.
-    juego.iniciar()
